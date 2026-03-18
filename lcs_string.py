@@ -1,11 +1,13 @@
 def lcsString_recursive(x: str, y: str, i, j, n, m):
     if(i==n or j==m):
-        return 0
+        return ""
     if(x[i]==y[j]):
-        return 1+lcsString_recursive(x, y, i+1, j+1, n, m)
+        return x[i]+lcsString_recursive(x, y, i+1, j+1, n, m)
     a = lcsString_recursive(x, y, i+1, j, n, m)
     b = lcsString_recursive(x, y, i, j+1, n, m)
-    return max(a, b)
+    if(len(a)<len(b)):
+        return b
+    return a
 
 def lcsString(x: str, y: str):
     n = len(x)
